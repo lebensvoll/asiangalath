@@ -164,3 +164,8 @@ body[data-cat="Women"] .brand-sub .red-grad { background-image: linear-gradient(
   box-shadow: inset 0 1px 0 rgba(255,200,180,.14), inset 0 -8px 14px rgba(0,0,0,.4), 0 4px 16px -6px rgba(168,34,35,.6); }
 #categoryFilter .pill-btn.active[data-catf="Women"] { background: linear-gradient(160deg, rgba(40,104,139,.42), rgba(12,30,52,.6)); border-color: rgba(80,150,200,.75); color: var(--women-win);
   box-shadow: inset 0 1px 0 rgba(190,225,255,.14), inset 0 -8px 14px rgba(0,0,0,.4), 0 4px 16px -6px rgba(40,104,139,.65); }
+
+/* developer credit: looks like plain footer text, opens Instagram */
+.credit-link, .credit-link:visited { color: inherit; text-decoration: none; }
+.credit-link:hover, .credit-link:focus-visible { text-decoration: underline; text-underline-offset: 2px; }
+.credit + .credit { margin-top: 2px; }
