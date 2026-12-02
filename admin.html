@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin · ASIAN GALA · Thailand Padel Tournament</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=20261202c">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>ASIAN GALA <span>PADEL</span></h1>
+      <div class="sub">Thailand Padel Tournament · Men 11 Dec · Women 12 Dec 2026 · Knock-out</div>
+    </div>
+    <img class="logo" src="logo.png" alt="Asian Gala — Padel, Pickleball, DJ" width="124" height="110">
+    <div class="right">
+      <span class="live" id="live"><span class="dot"></span>…</span>
+      <div class="adminbar"><span class="tag">ADMIN</span><span class="conn" id="conn">…</span><button class="btn" type="button" id="syncBtn">Sync now</button><button class="btn" type="button" id="setBtn">Settings &amp; backup</button></div>
+    </div>
+  </header>
+  <div class="toolbar">
+    <div class="tabs" role="tablist">
+      <button type="button" data-tab="schedule">Schedule</button>
+      <button type="button" data-tab="draw">Draw</button>
+      <button type="button" data-tab="teams">Teams</button>
+      <button type="button" data-tab="rules">Rules</button>
+    </div>
+    <div class="seg cat" role="group" aria-label="Category"><button type="button" data-cat="Men">Men · 11 Dec</button><button type="button" data-cat="Women">Women · 12 Dec</button></div>
+  </div>
+  <div class="note"><b>Admin:</b> tap a match to enter the score. Results save to the Google Sheet; without signal they wait on this device and sync later.</div>
+  <section class="panel" id="panel-schedule"></section>
+  <section class="panel" id="panel-draw"></section>
+  <section class="panel" id="panel-teams"><input class="search" id="teamSearch" type="search" placeholder="Search player" aria-label="Search player"><div class="teams"></div></section>
+  <section class="panel" id="panel-rules"></section>
+  <footer>Times are Bangkok time. Organised by Asian Gala with Royal Padel and Padel Sport Association.</footer>
+</div>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="matchDrawer" aria-label="Match"><div class="dh"><div><h3 id="mdTitle"></h3><div class="sub" id="mdSub"></div></div><button class="x" type="button" data-close aria-label="Close">×</button></div><div class="db" id="mdBody"></div></aside>
+<aside class="drawer" id="setDrawer" aria-label="Settings"><div class="dh"><div><h3>Settings &amp; backup</h3><div class="sub">Saved on this device only</div></div><button class="x" type="button" data-close aria-label="Close">×</button></div><div class="db" id="setBody"></div></aside>
+<div class="toast" id="toast"></div>
+<script src="data-seed.js?v=20261202c"></script>
+<script src="app.js?v=20261202c"></script>
+<script src="admin.js?v=20261202c"></script>
+</body>
+</html>
