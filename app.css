@@ -147,4 +147,13 @@ table.standings tr.rank-1 td { background: rgba(217,178,90,.08); }
 .slot-grid { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
 
 /* subtitle event name: same red gradient as the old PADEL word */
-.brand-sub .red-grad { background: linear-gradient(100deg,#8e1512,#e0453b 50%,#8e1512); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Thai flag (red · white · blue · white · red), muted to the same depth as the old red word;
+   wide, soft, slanted stops that drift slowly like a flag in a light breeze */
+.brand-sub .red-grad {
+  background: linear-gradient(112deg,
+    #8e1a24 0%, #b8303a 10%, #b9b2a4 22%, #4a5aa6 36%, #33438c 50%, #4a5aa6 64%, #b9b2a4 78%, #b8303a 90%, #8e1a24 100%);
+  background-size: 260% 100%; background-position: 0% 50%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@keyframes ag-flag { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+@media (prefers-reduced-motion: no-preference) { .brand-sub .red-grad { animation: ag-flag 16s ease-in-out infinite alternate; } }
