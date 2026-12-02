@@ -1,7 +1,7 @@
 /* =====================================================================
    ASIAN GALA TH — colours on top of the Tatler layout (tatler-base.css).
    Palette from the ASIAN GALA DRAWS page: lacquer black, shimmering gold,
-   temple red. Men = deep red + gold, Women = navy + lime (the posters).
+   temple red. Men = deep red + gold, Women = navy + gold (the posters).
    ===================================================================== */
 :root {
   --bg-0: #0a0907; --bg-1: #0f0d0a; --bg-2: #16140f;
@@ -16,9 +16,9 @@
   --accent: #c4231f;
   --gold: #d9b25a; --gold-bg: rgba(217,178,90,.16); --gold-border: rgba(217,178,90,.45);
   --male: #a82223; --male-bg: rgba(168,34,35,.18); --male-border: rgba(168,34,35,.55); --male-text: #f2c26b;
-  --female: #28688b; --female-bg: rgba(40,104,139,.2); --female-border: rgba(40,104,139,.6); --female-text: #c9ef4b;
+  --female: #28688b; --female-bg: rgba(40,104,139,.2); --female-border: rgba(40,104,139,.6); --female-text: #f2c26b;
   --men-bg: #4a1418; --men-bg2: #5a1b23; --men-win: #f2c26b;
-  --women-bg: #102741; --women-bg2: #163552; --women-win: #c9ef4b;
+  --women-bg: #102741; --women-bg2: #163552; --women-win: #f2c26b;
   --goldgrad: linear-gradient(100deg,#8a6420 0%,#f3d27a 18%,#b8862b 34%,#fff0b8 50%,#b8862b 66%,#f3d27a 82%,#8a6420 100%);
 }
 body { background: var(--bg-1); }
@@ -145,3 +145,6 @@ table.standings tr.rank-1 td { background: rgba(217,178,90,.08); }
 .match-card .card-right { gap: 8px; }
 .match-card .match-start small { margin-right: 2px; }
 .slot-grid { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+
+/* subtitle event name: same red gradient as the old PADEL word */
+.brand-sub .red-grad { background: linear-gradient(100deg,#8e1512,#e0453b 50%,#8e1512); -webkit-background-clip: text; background-clip: text; color: transparent; }
