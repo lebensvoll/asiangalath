@@ -147,13 +147,20 @@ table.standings tr.rank-1 td { background: rgba(217,178,90,.08); }
 .slot-grid { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
 
 /* subtitle event name: same red gradient as the old PADEL word */
-/* Thai flag (red · white · blue · white · red), muted to the same depth as the old red word;
-   wide, soft, slanted stops that drift slowly like a flag in a light breeze */
-.brand-sub .red-grad {
-  background: linear-gradient(112deg,
-    #8e1a24 0%, #b8303a 10%, #b9b2a4 22%, #4a5aa6 36%, #33438c 50%, #4a5aa6 64%, #b9b2a4 78%, #b8303a 90%, #8e1a24 100%);
-  background-size: 260% 100%; background-position: 0% 50%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-@keyframes ag-flag { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
-@media (prefers-reduced-motion: no-preference) { .brand-sub .red-grad { animation: ag-flag 16s ease-in-out infinite alternate; } }
+/* subtitle event name: follows the category filter, like the match plates (no animation) */
+.brand-sub .red-grad { -webkit-background-clip: text; background-clip: text; color: transparent;
+  background-image: linear-gradient(100deg, #b3262a 0%, #c9443f 35%, #5a8fbe 65%, #3f78a8 100%); }
+body[data-cat="Men"] .brand-sub .red-grad { background-image: linear-gradient(100deg, #8e1512, #e0453b 50%, #a82223); }
+body[data-cat="Women"] .brand-sub .red-grad { background-image: linear-gradient(100deg, #1f5677, #5b9bc8 50%, #28688b); }
+
+/* category bubbles: dark glass with a light transparent tint instead of flat fills */
+#categoryFilter .pill-btn { background: linear-gradient(160deg, rgba(255,255,255,.05), rgba(0,0,0,.25)); border: 1px solid rgba(217,178,90,.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 -6px 12px rgba(0,0,0,.35); color: var(--text-secondary); backdrop-filter: blur(4px); }
+#categoryFilter .pill-btn[data-catf="Men"] { border-color: rgba(168,34,35,.45); }
+#categoryFilter .pill-btn[data-catf="Women"] { border-color: rgba(40,104,139,.55); }
+#categoryFilter .pill-btn.active[data-catf="All"] { background: linear-gradient(160deg, rgba(217,178,90,.22), rgba(40,30,12,.55)); border-color: rgba(217,178,90,.7); color: var(--lime-text);
+  box-shadow: inset 0 1px 0 rgba(255,240,184,.18), inset 0 -8px 14px rgba(0,0,0,.4), 0 4px 16px -6px rgba(217,178,90,.45); }
+#categoryFilter .pill-btn.active[data-catf="Men"] { background: linear-gradient(160deg, rgba(168,34,35,.38), rgba(60,14,18,.6)); border-color: rgba(200,60,60,.75); color: var(--men-win);
+  box-shadow: inset 0 1px 0 rgba(255,200,180,.14), inset 0 -8px 14px rgba(0,0,0,.4), 0 4px 16px -6px rgba(168,34,35,.6); }
+#categoryFilter .pill-btn.active[data-catf="Women"] { background: linear-gradient(160deg, rgba(40,104,139,.42), rgba(12,30,52,.6)); border-color: rgba(80,150,200,.75); color: var(--women-win);
+  box-shadow: inset 0 1px 0 rgba(190,225,255,.14), inset 0 -8px 14px rgba(0,0,0,.4), 0 4px 16px -6px rgba(40,104,139,.65); }

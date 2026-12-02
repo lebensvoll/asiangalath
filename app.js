@@ -362,7 +362,8 @@ async function init() {
   ['matchSearch', 'teamSearch'].forEach(id => document.getElementById(id).addEventListener('input', renderAll));
   document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
   document.querySelectorAll('.view-toggle button[data-view]').forEach(b => b.addEventListener('click', () => { userPickedView = true; setView(b.dataset.view); }));
-  pills('#categoryFilter', 'catf', v => { AG.FILTER = v; renderAll(); });
+  document.body.dataset.cat = AG.FILTER;
+  pills('#categoryFilter', 'catf', v => { AG.FILTER = v; document.body.dataset.cat = v; renderAll(); });
   ['drawer', 'matchDrawer', 'setDrawer'].forEach(id => {
     const c = document.getElementById(id + 'Close'), o = document.getElementById(id + 'Overlay');
     if (c) c.addEventListener('click', () => closePanel(id)); if (o) o.addEventListener('click', () => closePanel(id));
