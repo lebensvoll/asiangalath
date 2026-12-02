@@ -148,8 +148,8 @@ table.standings tr.rank-1 td { background: rgba(217,178,90,.08); }
 
 /* subtitle event name: same red gradient as the old PADEL word */
 /* subtitle event name: follows the category filter, like the match plates (no animation) */
-.brand-sub .red-grad { -webkit-background-clip: text; background-clip: text; color: transparent;
-  background-image: linear-gradient(100deg, #b3262a 0%, #c9443f 35%, #5a8fbe 65%, #3f78a8 100%); }
+.brand-sub .red-grad { color: var(--lime-text); }   /* All: same gold as the date */
+body[data-cat="Men"] .brand-sub .red-grad, body[data-cat="Women"] .brand-sub .red-grad { -webkit-background-clip: text; background-clip: text; color: transparent; }
 body[data-cat="Men"] .brand-sub .red-grad { background-image: linear-gradient(100deg, #8e1512, #e0453b 50%, #a82223); }
 body[data-cat="Women"] .brand-sub .red-grad { background-image: linear-gradient(100deg, #1f5677, #5b9bc8 50%, #28688b); }
 
