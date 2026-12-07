@@ -1,7 +1,7 @@
 /* =====================================================================
    ASIAN GALA TH — colours on top of the Tatler layout (tatler-base.css).
    Palette from the ASIAN GALA DRAWS page: lacquer black, shimmering gold,
-   temple red. Men = deep red + gold, Women = navy + gold (the posters).
+   temple red. Men = deep red + gold, Women = purple + gold (the posters).
    ===================================================================== */
 :root {
   --bg-0: #0a0907; --bg-1: #0f0d0a; --bg-2: #16140f;
@@ -16,9 +16,9 @@
   --accent: #c4231f;
   --gold: #d9b25a; --gold-bg: rgba(217,178,90,.16); --gold-border: rgba(217,178,90,.45);
   --male: #a82223; --male-bg: rgba(168,34,35,.18); --male-border: rgba(168,34,35,.55); --male-text: #f2c26b;
-  --female: #28688b; --female-bg: rgba(40,104,139,.2); --female-border: rgba(40,104,139,.6); --female-text: #f2c26b;
+  --female: #7a2f8f; --female-bg: rgba(122,47,143,.2); --female-border: rgba(122,47,143,.6); --female-text: #f2c26b;
   --men-bg: #4a1418; --men-bg2: #5a1b23; --men-win: #f2c26b;
-  --women-bg: #102741; --women-bg2: #163552; --women-win: #f2c26b;
+  --women-bg: #24082f; --women-bg2: #34103f; --women-win: #f2c26b;
   --goldgrad: linear-gradient(100deg,#8a6420 0%,#f3d27a 18%,#b8862b 34%,#fff0b8 50%,#b8862b 66%,#f3d27a 82%,#8a6420 100%);
 }
 body { background: var(--bg-1); }
@@ -58,7 +58,7 @@ body::before { background:
 .match-card.Women { background: linear-gradient(160deg, var(--women-bg2), var(--women-bg)); border: 1px solid color-mix(in srgb, var(--female) 70%, transparent); border-left: 4px solid var(--female); }
 .match-card .match-num { color: var(--text-muted); }
 .match-card.Men .match-tag { background: rgba(168,34,35,.4); color: var(--men-win); }
-.match-card.Women .match-tag { background: rgba(40,104,139,.45); color: var(--women-win); }
+.match-card.Women .match-tag { background: rgba(122,47,143,.45); color: var(--women-win); }
 .match-card.Men .match-start { color: var(--men-win); }
 .match-card.Women .match-start { color: var(--women-win); }
 .match-card .match-start small { color: var(--text-secondary); }
@@ -151,19 +151,19 @@ table.standings tr.rank-1 td { background: rgba(217,178,90,.08); }
 .brand-sub .red-grad { color: var(--lime-text); }   /* All: same gold as the date */
 body[data-cat="Men"] .brand-sub .red-grad, body[data-cat="Women"] .brand-sub .red-grad { -webkit-background-clip: text; background-clip: text; color: transparent; }
 body[data-cat="Men"] .brand-sub .red-grad { background-image: linear-gradient(100deg, #8e1512, #e0453b 50%, #a82223); }
-body[data-cat="Women"] .brand-sub .red-grad { background-image: linear-gradient(100deg, #1f5677, #5b9bc8 50%, #28688b); }
+body[data-cat="Women"] .brand-sub .red-grad { background-image: linear-gradient(100deg, #5a1a6e, #b57fd6 50%, #7a2f8f); }
 
 /* category bubbles: dark glass with a light transparent tint instead of flat fills */
 #categoryFilter .pill-btn { background: linear-gradient(160deg, rgba(255,255,255,.05), rgba(0,0,0,.25)); border: 1px solid rgba(217,178,90,.22);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 -6px 12px rgba(0,0,0,.35); color: var(--text-secondary); backdrop-filter: blur(4px); }
 #categoryFilter .pill-btn[data-catf="Men"] { border-color: rgba(168,34,35,.45); }
-#categoryFilter .pill-btn[data-catf="Women"] { border-color: rgba(40,104,139,.55); }
+#categoryFilter .pill-btn[data-catf="Women"] { border-color: rgba(122,47,143,.55); }
 #categoryFilter .pill-btn.active[data-catf="All"] { background: linear-gradient(160deg, rgba(217,178,90,.22), rgba(40,30,12,.55)); border-color: rgba(217,178,90,.7); color: var(--lime-text);
   box-shadow: inset 0 1px 0 rgba(255,240,184,.18), inset 0 -8px 14px rgba(0,0,0,.4), 0 4px 16px -6px rgba(217,178,90,.45); }
 #categoryFilter .pill-btn.active[data-catf="Men"] { background: linear-gradient(160deg, rgba(168,34,35,.38), rgba(60,14,18,.6)); border-color: rgba(200,60,60,.75); color: var(--men-win);
   box-shadow: inset 0 1px 0 rgba(255,200,180,.14), inset 0 -8px 14px rgba(0,0,0,.4), 0 4px 16px -6px rgba(168,34,35,.6); }
-#categoryFilter .pill-btn.active[data-catf="Women"] { background: linear-gradient(160deg, rgba(40,104,139,.42), rgba(12,30,52,.6)); border-color: rgba(80,150,200,.75); color: var(--women-win);
-  box-shadow: inset 0 1px 0 rgba(190,225,255,.14), inset 0 -8px 14px rgba(0,0,0,.4), 0 4px 16px -6px rgba(40,104,139,.65); }
+#categoryFilter .pill-btn.active[data-catf="Women"] { background: linear-gradient(160deg, rgba(122,47,143,.42), rgba(36,8,47,.6)); border-color: rgba(170,100,200,.75); color: var(--women-win);
+  box-shadow: inset 0 1px 0 rgba(235,200,255,.14), inset 0 -8px 14px rgba(0,0,0,.4), 0 4px 16px -6px rgba(122,47,143,.65); }
 
 /* developer credit: looks like plain footer text, opens Instagram */
 .credit-link, .credit-link:visited { color: inherit; text-decoration: none; }
