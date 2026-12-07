@@ -11,9 +11,9 @@ const CONFIG = {
   SHEET_ID: '1KD0PCldABnoP_R7YXDtcZIwzL6tsxD_AW6zB_yYJtwY',
   refreshMs: 30000,
   timeZone: 'Asia/Bangkok',
-  start: new Date('2026-12-11T10:00:00+07:00'),
-  end: new Date('2026-12-12T21:00:00+07:00'),
-  startLabel: 'Fri 11 Dec 2026, 10:00 (Bangkok)',
+  start: new Date('2026-12-11T20:00:00+07:00'),
+  end: new Date('2026-12-12T14:00:00+07:00'),
+  startLabel: 'Fri 11 Dec 2026, 20:00 (Bangkok)',
 };
 const TABS = { teams: '1_teams', matches: '2_matches', rules: '3_rules' };
 const TAB_KEY = { teams: 'Team ID', matches: 'Match ID', rules: 'Parameter' };
