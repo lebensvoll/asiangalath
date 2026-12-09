@@ -85,7 +85,9 @@ async function loadData() {
 // ---------------------------------------------------------------- model
 function buildModel(raw) {
   const A = AG.APP, ov = AG.getOverrides() || {};
+  const tov = (AG.getTeamOverrides && AG.getTeamOverrides()) || {};
   A.teams = rowsToObjects(raw.teams, TAB_KEY.teams).map(o => {
+    const t0 = tov[str(o['Team ID'])]; if (t0) o = Object.assign({}, o, t0);
     const p1 = str(o['Player 1']), p2 = str(o['Player 2']);
     return { id: str(o['Team ID']), category: str(o['Category']), no: num(o['No.']), p1, p2, name: p2 ? `${p1} / ${p2}` : p1, status: str(o['Status']), note: str(o['Note']) };
   });
@@ -364,7 +366,7 @@ async function init() {
   document.querySelectorAll('.view-toggle button[data-view]').forEach(b => b.addEventListener('click', () => { userPickedView = true; setView(b.dataset.view); }));
   document.body.dataset.cat = AG.FILTER;
   pills('#categoryFilter', 'catf', v => { AG.FILTER = v; document.body.dataset.cat = v; renderAll(); });
-  ['drawer', 'matchDrawer', 'setDrawer'].forEach(id => {
+  ['drawer', 'matchDrawer', 'setDrawer', 'namesDrawer'].forEach(id => {
     const c = document.getElementById(id + 'Close'), o = document.getElementById(id + 'Overlay');
     if (c) c.addEventListener('click', () => closePanel(id)); if (o) o.addEventListener('click', () => closePanel(id));
   });
