@@ -180,3 +180,20 @@ body[data-cat="Women"] .brand-sub .red-grad { background-image: linear-gradient(
 .nm-table input.nm-ch { border-color: var(--lime); background: rgba(242,194,107,.12); }
 .nm-table tr.pend input { border-style: dashed; border-color: #ffb366; }
 #namesDrawer { width: min(640px, 100vw); }
+
+/* admin · logs */
+#logsDrawer { width: min(640px, 100vw); }
+.lg-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.lg-q { flex: 1 1 220px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: rgba(0,0,0,.35); color: var(--text-primary); font: inherit; font-size: 13px; }
+.lg-who { padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: rgba(0,0,0,.35); color: var(--text-primary); font: inherit; font-size: 13px; }
+.lg-who option { background: #16140f; }
+.lg-list { display: flex; flex-direction: column; gap: 6px; }
+.lg-item { border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; background: var(--panel); font-size: 12.5px; line-height: 1.4; }
+.lg-item.nm { border-color: var(--lime-border); }
+.lg-top { display: flex; gap: 8px; align-items: center; margin-bottom: 2px; }
+.lg-time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.lg-id { font-family: var(--font-ui); font-weight: 700; color: var(--lime-text); }
+.lg-who-tag { margin-left: auto; font-size: 11px; padding: 1px 8px; border-radius: 99px; background: rgba(242,194,107,.12); color: var(--lime-text); }
+.lg-what { color: var(--text-secondary); }
+.lg-now { color: var(--text-primary); font-weight: 600; }
+.lg-before { color: var(--text-muted); }

@@ -47,10 +47,11 @@
     const el = document.getElementById('admBar'); if (!el) return; const p = pending().length;
     const dot = p ? 'warn' : conn.state;
     el.innerHTML = `<b>ADMIN</b><span class="adm-state"><span class="adm-dot ${dot}"></span>${esc((p ? p + ' unsynced · ' : '') + (S.key ? conn.msg : 'Enter the password in Settings'))}</span>${S.device ? `<span>· ${esc(S.device)}</span>` : ''}<span class="spacer"></span>
-      <button class="adm-btn" type="button" id="admNames">Players</button><button class="adm-btn" type="button" id="admSync">Sync now</button><button class="adm-btn" type="button" id="admSet">Settings &amp; backup</button>`;
+      <button class="adm-btn" type="button" id="admNames">Players</button><button class="adm-btn" type="button" id="admLogs">Logs</button><button class="adm-btn" type="button" id="admSync">Sync now</button><button class="adm-btn" type="button" id="admSet">Settings &amp; backup</button>`;
     el.querySelector('#admSync').onclick = () => flush(true);
     el.querySelector('#admSet').onclick = openSettings;
     el.querySelector('#admNames').onclick = openNames;
+    el.querySelector('#admLogs').onclick = openLogs;
   }
   function setConn(state, msg) { conn = { state, msg }; renderBar(); }
   function toast(msg, err) { const t = document.getElementById('toast'); t.textContent = msg; t.className = 'adm-toast show' + (err ? ' err' : ''); clearTimeout(toast._t); toast._t = setTimeout(() => { t.className = 'adm-toast'; }, 2600); }
@@ -185,6 +186,46 @@
       AG.closePanel('namesDrawer'); AG.rebuild(); renderBar(); toast(online() ? 'Names saved · syncing…' : 'Names saved on this device'); flush();
     };
     AG.openPanel('namesDrawer');
+  }
+
+  // ------------------------------------------------------------ logs (sheet 4_score_log)
+  let logRows = [], logQ = '', logWho = '';
+  async function openLogs() {
+    const b = document.getElementById('logsBody');
+    b.innerHTML = '<div class="adm-hint">Loading the log…</div>'; AG.openPanel('logsDrawer');
+    try {
+      const r = await fetch(AG.gvizUrl('4_score_log'), { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status);
+      const rows = U.parseCSV(await r.text()); const head = (rows.shift() || []).map(U.str);
+      const col = h => head.indexOf(h);
+      logRows = rows.filter(x => x.some(c => U.str(c))).map(x => ({ t: U.str(x[col('Time (BKK)')]), id: U.str(x[col('Match ID')]), what: U.str(x[col('Match')]), now: U.str(x[col('Result now')]), before: U.str(x[col('Before')]), who: U.str(x[col('Who')]) })).reverse();
+      renderLogs();
+    } catch (e) { b.innerHTML = `<div class="adm-hint" style="color:var(--walkover)">Could not load the log: ${esc(e.message || e)}</div><div class="adm-actions"><button class="adm-btn" type="button" id="lgRetry">Try again</button></div>`; b.querySelector('#lgRetry').onclick = openLogs; }
+  }
+  function renderLogs() {
+    const b = document.getElementById('logsBody');
+    const whos = Array.from(new Set(logRows.map(r => r.who).filter(Boolean))).sort();
+    const pend = pending();
+    b.innerHTML = `<div class="adm-form">
+      <div class="lg-tools"><input type="text" id="lgQ" class="lg-q" placeholder="Search: match, player, M01, W12…" value="${esc(logQ)}" autocomplete="off">
+        <select id="lgWho" class="lg-who"><option value="">Everyone</option>${whos.map(w => `<option${w === logWho ? ' selected' : ''}>${esc(w)}</option>`).join('')}</select>
+        <button class="adm-btn" type="button" id="lgRef">Refresh</button></div>
+      ${pend.length ? `<div class="adm-hint" style="color:#ffb366">${pend.length} change(s) on this device are not in the log yet (unsynced): ${esc(pend.join(', '))}</div>` : ''}
+      <div class="adm-hint" id="lgCount"></div>
+      <div class="lg-list" id="lgList"></div>
+    </div>`;
+    const draw = () => {
+      const q = logQ.toLowerCase();
+      const list = logRows.filter(r => (!logWho || r.who === logWho) && (!q || [r.t, r.id, r.what, r.now, r.before, r.who].join(' ').toLowerCase().includes(q)));
+      b.querySelector('#lgCount').textContent = `${list.length} of ${logRows.length} entries · newest first · Google Sheet 4_score_log`;
+      b.querySelector('#lgList').innerHTML = list.slice(0, 300).map(r => `<div class="lg-item${r.what === 'Player names' ? ' nm' : ''}">
+        <div class="lg-top"><span class="lg-time">${esc(r.t)}</span><span class="lg-id">${esc(r.id)}</span><span class="lg-who-tag">${esc(r.who || '—')}</span></div>
+        <div class="lg-what">${esc(r.what)}</div>
+        <div class="lg-now">→ ${esc(r.now)}</div>${r.before ? `<div class="lg-before">was: ${esc(r.before)}</div>` : ''}</div>`).join('') || '<div class="adm-hint">Nothing found</div>';
+    };
+    b.querySelector('#lgQ').addEventListener('input', e => { logQ = e.target.value; draw(); });
+    b.querySelector('#lgWho').onchange = e => { logWho = e.target.value; draw(); };
+    b.querySelector('#lgRef').onclick = openLogs;
+    draw();
   }
 
   // ------------------------------------------------------------ settings & backup

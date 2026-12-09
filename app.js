@@ -61,7 +61,7 @@ function normDate(d) { d = str(d); if (/^\d{4}-\d{2}-\d{2}/.test(d)) return d.sl
 const courtNo = c => { const m = str(c).match(/(\d+)/); return m ? +m[1] : 0; };
 const passes = c => AG.FILTER === 'All' || AG.FILTER === c;
 const timeSort = (a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start) || courtNo(a.court) - courtNo(b.court);
-AG.util = { esc, num, str, dayLabel, shortDay, normTime, normDate, bkkDate, bkkTime };
+AG.util = { esc, num, str, dayLabel, shortDay, normTime, normDate, bkkDate, bkkTime, parseCSV };
 
 // ---------------------------------------------------------------- loading
 const gvizUrl = tab => `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tab)}&_=${Date.now()}`;
@@ -71,6 +71,7 @@ async function loadRawFromGviz() {
   const raw = {}; keys.forEach((k, i) => { raw[k] = parseCSV(texts[i]); }); return raw;
 }
 AG.loadRawFromGviz = loadRawFromGviz;
+AG.gvizUrl = gvizUrl;
 async function loadData() {
   let raw = null, source = 'seed';
   try {
@@ -366,7 +367,7 @@ async function init() {
   document.querySelectorAll('.view-toggle button[data-view]').forEach(b => b.addEventListener('click', () => { userPickedView = true; setView(b.dataset.view); }));
   document.body.dataset.cat = AG.FILTER;
   pills('#categoryFilter', 'catf', v => { AG.FILTER = v; document.body.dataset.cat = v; renderAll(); });
-  ['drawer', 'matchDrawer', 'setDrawer', 'namesDrawer'].forEach(id => {
+  ['drawer', 'matchDrawer', 'setDrawer', 'namesDrawer', 'logsDrawer'].forEach(id => {
     const c = document.getElementById(id + 'Close'), o = document.getElementById(id + 'Overlay');
     if (c) c.addEventListener('click', () => closePanel(id)); if (o) o.addEventListener('click', () => closePanel(id));
   });
